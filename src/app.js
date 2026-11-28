@@ -4,6 +4,7 @@ import { connectDB } from './config/db.config.js'
 import productsRouter from './routes/products.router.js'
 import usersRouter from './routes/users.router.js'
 import mocksRouter from './routes/mocks.router.js'
+import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js'
 
 const app = express()
 
@@ -13,6 +14,10 @@ app.use(express.urlencoded({ extended: true }))
 app.use('/api/products', productsRouter)
 app.use('/api/users', usersRouter)
 app.use('/api/mocks', mocksRouter)
+
+// si ninguna ruta respondio es 404, y despues el manejo de errores (tiene que ir ultimo)
+app.use(notFoundHandler)
+app.use(errorHandler)
 
 connectDB()
 
